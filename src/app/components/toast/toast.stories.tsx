@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { toast } from "react-toastify";
 import { Theme } from "@app/store/theme.store";
@@ -12,9 +13,12 @@ const meta: Meta<typeof Toast> = {
   },
   argTypes: {},
   decorators: [
-    (Story) => (
+    // The app renders the light toast only for the light theme and the dark one
+    // for every other theme, so the story follows the theme picked in the
+    // toolbar instead of pinning light.
+    (Story, context) => (
       <div>
-        <Toast theme={Theme.LIGHT} />
+        <Toast theme={(context.globals.theme as Theme) || Theme.LIGHT} />
         <Story />
       </div>
     ),
@@ -26,8 +30,28 @@ type Story = StoryObj<typeof Toast>;
 
 const text = "This is the alert text";
 
+/**
+ * A toast closes itself after a few seconds, so the story raises the four kinds
+ * on load and holds them open — a static capture would otherwise show only the
+ * buttons that trigger them, never the toast itself.
+ */
+const useToastsOnLoad = (): void => {
+  useEffect(() => {
+    toast.success(text, { autoClose: false, toastId: "story-success" });
+    toast.warning(text, { autoClose: false, toastId: "story-warning" });
+    toast.error(text, { autoClose: false, toastId: "story-danger" });
+    toast.info(text, { autoClose: false, toastId: "story-info" });
+  }, []);
+};
+
 export const Default: Story = {
-  render: () => (
+  render: () => <AllAlerts />,
+};
+
+const AllAlerts = () => {
+  useToastsOnLoad();
+
+  return (
     <div className="grid grid-cols-4 gap-4 p-4">
       {[SuccessAlert, WarningAlert, DangerAlert, InfoAlert].map(
         (ComponentAlert, index) => (
@@ -35,7 +59,7 @@ export const Default: Story = {
         )
       )}
     </div>
-  ),
+  );
 };
 
 const SuccessAlert = () => (
