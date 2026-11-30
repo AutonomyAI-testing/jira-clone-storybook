@@ -152,6 +152,34 @@
     --Magenta900: #50253f;
     --Magenta1000: #421f34;
   }
+
+  /*
+   * Honour the reader's system preference for less motion. Every transition and
+   * keyframe animation in the app — the sidebar slide, the panels' entrance, the
+   * card lift, the hover and expand effects, and the third-party toast
+   * animations — collapses to its end state instead of playing.
+   *
+   * `!important` is deliberate: these rules sit in the base layer, and the
+   * utilities layer (`duration-*`, `animate-*`) wins over it otherwise.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /*
+     * The loading spinner is a progress indicator, not decoration, so it keeps
+     * turning: a frozen spinner reads as a request that has stopped.
+     */
+    .animate-spin {
+      animation-duration: 1s !important;
+      animation-iteration-count: infinite !important;
+    }
+  }
 }
 
 :root,
