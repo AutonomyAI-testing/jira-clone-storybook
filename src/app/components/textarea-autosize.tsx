@@ -45,7 +45,7 @@ export const TextareaAutosize = (props: TitleProps): JSX.Element => {
       <textarea
         name={name}
         className={cx(
-          "box-border w-full resize-none overflow-y-hidden rounded-md border-none bg-background-input p-3 text-font outline-2 hover:bg-background-input-hovered focus-visible:bg-background-input-pressed",
+          "box-border w-full resize-none overflow-y-hidden rounded-md border-none bg-background-input p-3 text-font outline outline-2 outline-border-input hover:bg-background-input-hovered focus-visible:bg-background-input-pressed focus-visible:outline-border-brand",
           textareaClassName
         )}
         value={value}
