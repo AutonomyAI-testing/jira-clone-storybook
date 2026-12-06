@@ -1,4 +1,5 @@
-// TODO: This is currently not working
+import { NotFoundView } from "@app/ui/not-found";
+
 export default function NotFound404Route() {
-  return <div>NOT FOUNDDDD</div>;
+  return <NotFoundView />;
 }
