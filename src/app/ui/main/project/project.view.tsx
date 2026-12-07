@@ -5,6 +5,8 @@ const sectionTitles: Record<string, string> = {
   board: "Board",
   analytics: "Analytics",
   backlog: "Backlog",
+  "server-error": "Server error",
+  "not-found": "Not found",
 };
 const defaultSection = "board";
 
