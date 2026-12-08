@@ -4,7 +4,7 @@ module.exports = {
     v2_normalizeFormMethod: true,
     v2_meta: true,
   },
-  ignoredRouteFiles: ["**/.*", "**/*.spec.ts"],
+  ignoredRouteFiles: ["**/.*", "**/*.spec.ts", "**/*.test.ts", "**/*.test.tsx"],
   appDirectory: "./src/app",
   serverDependenciesToBundle: [
     "react-dnd",
