@@ -65,8 +65,13 @@ export const loader: LoaderFunction = async ({ request, params }) => {
     });
   }
 
-  if (url.pathname === `/projects/${projectId}`) {
-    return redirect(`/projects/${projectId}/board`);
+  // A trailing slash is not part of the project root: `/projects/<id>/` should
+  // reach the board exactly like `/projects/<id>`, and the query the address
+  // carries (the board's sort) should survive the trip.
+  const pathname = url.pathname.replace(/\/+$/, "");
+
+  if (pathname === `/projects/${projectId}`) {
+    return redirect(`/projects/${projectId}/board${url.search}`);
   }
 
   return json<LoaderData>({ projectSummary: projectSummary });

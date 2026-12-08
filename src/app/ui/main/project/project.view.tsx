@@ -14,7 +14,9 @@ export const ProjectView = ({
   image,
 }: Props): JSX.Element => {
   const location = useLocation();
-  const section = location.pathname.split("/").slice(-1)[0];
+  // An address ending in a slash leaves an empty last segment, which would
+  // silently fall back to the board's heading; ignore empty segments.
+  const section = location.pathname.split("/").filter(Boolean).slice(-1)[0];
 
   const sectionTitle = sectionTitles[section] || sectionTitles[defaultSection];
 
