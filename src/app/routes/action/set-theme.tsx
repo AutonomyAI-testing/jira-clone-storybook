@@ -3,7 +3,9 @@ import { json, redirect } from "@remix-run/node";
 import { Theme, Preference } from "@app/store/theme.store";
 import { getThemeSession } from "@app/session-storage/theme-storage.server";
 
-export const loader = () => redirect("/", { status: 404 });
+// A GET here is a dead end: a 404 answer leaves the reader on the route's
+// placeholder sentence with no way back, so send them home instead.
+export const loader = () => redirect("/");
 
 export const action: ActionFunction = async ({ request }) => {
   const form = await request.formData();

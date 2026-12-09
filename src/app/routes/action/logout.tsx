@@ -2,7 +2,9 @@ import type { ActionFunction } from "@remix-run/node";
 import { redirect } from "@remix-run/node";
 import { getUserSession } from "@app/session-storage";
 
-export const loader = () => redirect("/", { status: 404 });
+// A GET here is a dead end: a 404 answer leaves the reader on the route's
+// placeholder sentence with no way back, so send them home instead.
+export const loader = () => redirect("/");
 
 export const action: ActionFunction = async ({ request }) => {
   const userSession = await getUserSession(request);
