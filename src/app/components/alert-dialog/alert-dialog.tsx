@@ -28,8 +28,29 @@ export const Cancel = ({ children, ...rest }: ButtonProps): JSX.Element => (
     </Button>
   </AlertDialog.Cancel>
 );
-export const Action = ({ children, ...rest }: ButtonProps): JSX.Element => (
-  <Button {...rest} color="danger">
-    {children}
-  </Button>
+export const Action = ({
+  children,
+  onClick,
+  ...rest
+}: ButtonProps): JSX.Element => (
+  <AlertDialog.Action asChild>
+    <Button
+      {...rest}
+      color="danger"
+      onClick={(event) => {
+        onClick?.(event);
+
+        // Radix closes the dialog as soon as this control is clicked, which
+        // unmounts the form before the browser runs the click's own submit —
+        // the browser then cancels the submission. Ask the form to submit
+        // first, so a confirm control that is a submit button still saves.
+        const submitter = event.currentTarget;
+        if (submitter.type === "submit") {
+          submitter.form?.requestSubmit?.(submitter);
+        }
+      }}
+    >
+      {children}
+    </Button>
+  </AlertDialog.Action>
 );
