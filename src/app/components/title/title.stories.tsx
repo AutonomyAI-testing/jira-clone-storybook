@@ -40,7 +40,7 @@ type Story = StoryObj<typeof Title>;
 export const Default: Story = {
   render: (_) => (
     <div className="grid grid-cols-1 gap-6">
-      {[DefaultTitle, ReadOnly, Error, CustomMaxLength].map(
+      {[DefaultTitle, ReadOnly, Error, CustomMaxLength, MaxLengthReached].map(
         (TitleStory, index) => (
           <Title {...TitleStory.args} key={index} />
         )
@@ -75,5 +75,16 @@ export const CustomMaxLength: Story = {
   args: {
     placeholder: "Custom max length",
     maxLength: 10,
+  },
+};
+
+// Shown through the composite `Default` above rather than exported as a story of
+// its own: the meta declares no `component`, so an args-only story would render
+// Storybook's error overlay instead of the title.
+const atLimitTitle = "At the limit";
+const MaxLengthReached: Story = {
+  args: {
+    initTitle: atLimitTitle,
+    maxLength: atLimitTitle.length,
   },
 };
