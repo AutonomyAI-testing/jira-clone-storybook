@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { userEvent } from "@storybook/testing-library";
 import { usersMock } from "@domain/user";
 import { UserAvatar } from "./user-avatar";
 
@@ -53,6 +54,17 @@ export const Default: Story = {
       )}
     </div>
   ),
+  // The tooltip bubble only mounts while the pointer is over the avatar, so a
+  // still capture of this page used to show five bare avatars and none of the
+  // component's tooltip. The play function leaves the pointer on the one avatar
+  // that asks for a tooltip, so it is on screen as soon as the story loads.
+  play: async ({ canvasElement }) => {
+    const tooltipTrigger = canvasElement.querySelector<HTMLElement>(
+      ".relative.w-fit > div"
+    );
+
+    if (tooltipTrigger) await userEvent.hover(tooltipTrigger);
+  },
 };
 
 export const Image: Story = {
