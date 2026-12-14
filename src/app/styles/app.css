@@ -761,7 +761,7 @@
   --color-elevation-surface-overlay-hovered: var(--Neutral200);
   --color-elevation-surface-overlay-pressed: var(--Neutral300);
   --color-elevation-surface-raised: var(--Magenta300);
-  --color-elevation-surface-raised-hovered: var(--Neutral300);
+  --color-elevation-surface-raised-hovered: var(--Neutral200);
   --color-elevation-surface-raised-pressed: var(--Neutral300);
   --color-elevation-surface-sunken: var(--Magenta100);
 
