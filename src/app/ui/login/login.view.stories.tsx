@@ -7,7 +7,10 @@ const meta: Meta<typeof LoginView> = {
   title: "Pages/Login",
   component: LoginView,
   parameters: {
-    layout: "centered",
+    // The real page is top-anchored (the view carries its own pt-[10vh]);
+    // "centered" would stack Storybook's vertical centering on top of that
+    // and push the whole page into the middle of a mostly empty canvas.
+    layout: "fullscreen",
   },
   argTypes: {
     users: {
@@ -42,5 +45,11 @@ type Story = StoryObj<typeof LoginView>;
 export const Default: Story = {
   args: {
     users: usersMock,
+  },
+};
+
+export const NoUsers: Story = {
+  args: {
+    users: [],
   },
 };
