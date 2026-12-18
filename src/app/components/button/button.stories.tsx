@@ -81,6 +81,18 @@ export const Default: Story = {
   ),
 };
 
+export const BarbieTheme: Story = {
+  name: "Barbie theme",
+  render: () => (
+    <div className="barbie flex flex-wrap items-center gap-4 rounded bg-elevation-surface p-8">
+      <Button>Primary</Button>
+      <Button color="neutral">Neutral</Button>
+      <Button variant="subtlest">Subtle</Button>
+      <Button variant="text">Text</Button>
+    </div>
+  ),
+};
+
 export const Primary: Story = {
   args: {
     children: "Primary",
