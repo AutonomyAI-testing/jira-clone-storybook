@@ -16,6 +16,14 @@ export enum Theme {
   BARBIE = "barbie",
 }
 export const themes: Array<Theme> = Object.values(Theme);
+/**
+ * Themes drawn on dark surfaces. Barbie is a light theme that is not the light
+ * one, so a check for "light" has to ask this list, not compare against
+ * `Theme.LIGHT`.
+ */
+export const darkThemes: Array<Theme> = [Theme.DARK, Theme.LAVA, Theme.LIME];
+export const isDarkTheme = (theme: Theme | null): boolean =>
+  theme !== null && darkThemes.includes(theme);
 export enum Preference {
   SELECTED = "selected",
   SYSTEM = "system",

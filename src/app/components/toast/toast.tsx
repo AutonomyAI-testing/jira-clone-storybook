@@ -1,8 +1,8 @@
 import { ToastContainer } from "react-toastify";
-import { Theme } from "@app/store/theme.store";
+import { Theme, isDarkTheme } from "@app/store/theme.store";
 
 export const Toast = ({ theme }: Props) => {
-  const toastTheme = theme === "light" ? "light" : "dark";
+  const toastTheme = isDarkTheme(theme) ? "dark" : "light";
 
   return (
     <ToastContainer
