@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { userEvent, within } from "@storybook/testing-library";
 import * as Dialog from "./dialog";
 import { Button } from "../button";
 
@@ -22,7 +23,7 @@ export const Default: Story = {
       <Dialog.Portal>
         <Dialog.Overlay>
           <Dialog.Content className="relative">
-            <Dialog.Title>Alert title</Dialog.Title>
+            <Dialog.Title>Dialog title</Dialog.Title>
             <Dialog.Description className="mb-4">
               Here you can add the content of the dialog
             </Dialog.Description>
@@ -39,4 +40,8 @@ export const Default: Story = {
       </Dialog.Portal>
     </Dialog.Root>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Trigger" }));
+  },
 };
