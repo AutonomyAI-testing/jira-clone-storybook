@@ -25,7 +25,8 @@ import { deleteComment } from "@infrastructure/db/comment";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
 import { Error404 } from "@app/components/error-404";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
-import { emitter, EVENTS } from "@app/events";
+import { EVENTS } from "@app/events";
+import { emitter } from "@app/events/emitter.server";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: V2_MetaFunction<typeof loader> = ({ data }) => {

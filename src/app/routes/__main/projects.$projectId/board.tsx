@@ -17,7 +17,8 @@ import {
 } from "@infrastructure/db/issue";
 import { Error500 } from "@app/components/error-500";
 import { BoardView } from "@app/ui/main/project/board";
-import { emitter, EVENTS } from "@app/events";
+import { EVENTS } from "@app/events";
+import { emitter } from "@app/events/emitter.server";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: V2_MetaFunction<typeof loader> = ({ data }) => {

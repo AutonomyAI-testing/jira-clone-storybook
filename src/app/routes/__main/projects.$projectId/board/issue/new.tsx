@@ -13,7 +13,8 @@ import { PriorityId } from "@domain/priority";
 import { isValidSort } from "@domain/filter";
 import { createIssue, CreateIssueInputData } from "@infrastructure/db/issue";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
-import { emitter, EVENTS } from "@app/events";
+import { EVENTS } from "@app/events";
+import { emitter } from "@app/events/emitter.server";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
 import { formatTags, formatProperties } from "@utils/meta";
 

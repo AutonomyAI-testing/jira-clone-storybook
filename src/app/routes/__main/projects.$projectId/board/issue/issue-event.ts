@@ -1,6 +1,7 @@
 import type { LoaderArgs } from "@remix-run/node";
 import { eventStream } from "remix-utils";
-import { emitter, EVENTS } from "@app/events";
+import { EVENTS } from "@app/events";
+import { emitter } from "@app/events/emitter.server";
 
 export async function loader({ request }: LoaderArgs) {
   return eventStream(request.signal, (send) => {
