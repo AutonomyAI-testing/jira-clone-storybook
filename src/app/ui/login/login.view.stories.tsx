@@ -44,3 +44,25 @@ export const Default: Story = {
     users: usersMock,
   },
 };
+
+export const SelectOpen: Story = {
+  parameters: {
+    layout: "fullscreen",
+  },
+  args: {
+    users: usersMock,
+  },
+  play: async ({ canvasElement }) => {
+    const trigger = canvasElement.querySelector(
+      '[aria-label="Open user select"]'
+    );
+
+    trigger?.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        button: 0,
+        ctrlKey: false,
+      })
+    );
+  },
+};
