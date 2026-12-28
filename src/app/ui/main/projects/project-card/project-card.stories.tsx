@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { screen, userEvent, within } from "@storybook/testing-library";
 import {
   ProjectSummary,
   projectToProjectSummary,
@@ -64,5 +65,17 @@ export const WithLongDescription: Story = {
 export const NonDeletable: Story = {
   args: {
     project: projectToProjectSummary(projectMock1),
+  },
+};
+
+export const DeleteDialogOpen: Story = {
+  args: {
+    project: mockProjectSummary,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = await canvas.findByTitle("Delete project");
+    await userEvent.click(trigger);
+    await screen.findByRole("alertdialog");
   },
 };
