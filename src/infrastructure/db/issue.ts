@@ -116,7 +116,12 @@ export const updateIssue = async (issue: UpdateIssueInputData) => {
               ...commentInput,
               id: undefined,
             },
-            update: commentInput,
+            update: {
+              ...commentInput,
+              updatedAt: Number.isFinite(comment.updatedAt)
+                ? new Date(comment.updatedAt)
+                : undefined,
+            },
           };
         }),
       },

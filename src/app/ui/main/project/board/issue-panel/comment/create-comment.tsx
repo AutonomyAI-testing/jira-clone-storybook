@@ -10,12 +10,13 @@ export const CreateComment = ({
   const { user } = useUserStore();
 
   const save = (message: string) => {
+    const now = Date.now();
     addComment({
       id: "temp-" + uuid(),
       user,
       message,
-      createdAt: Date.now(),
-      updatedAt: Date.now(),
+      createdAt: now,
+      updatedAt: now,
     });
   };
 

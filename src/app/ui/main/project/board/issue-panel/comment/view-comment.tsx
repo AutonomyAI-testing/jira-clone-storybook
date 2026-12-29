@@ -32,7 +32,10 @@ export const ViewComment = ({
   };
 
   const save = (commentText: string): void => {
-    comment.message = commentText;
+    if (commentText !== comment.message) {
+      comment.message = commentText;
+      comment.updatedAt = Date.now();
+    }
     setIsEditing(false);
   };
 
@@ -104,10 +107,7 @@ export const ViewComment = ({
 };
 
 const commentIsEdited = (comment: Comment): boolean => {
-  // Convert miliseconds to seconds just in case there is a minimal difference
-  const createdAtInSeconds = Math.floor(comment.createdAt / 1000);
-  const updatedAtInSeconds = Math.floor(comment.updatedAt / 1000);
-  return createdAtInSeconds !== updatedAtInSeconds;
+  return comment.updatedAt > comment.createdAt;
 };
 
 interface ViewCommentProps {
