@@ -32,9 +32,14 @@ export const ProjectView = ({
           </Link>
           <span className="mx-2">/</span>
           <span>{name}</span>
-          <h1 className="mb-5 mt-4 font-primary-black text-2xl">
-            {sectionTitle}
-          </h1>
+          <div className="mb-5 mt-4 flex items-center gap-2">
+            <h1 className="font-primary-black text-2xl">{sectionTitle}</h1>
+            {sectionTitle === "Board" && (
+              <span className="rounded bg-background-neutral px-1.5 py-0.5 font-primary-light text-2xs uppercase text-font-subtle">
+                Beta
+              </span>
+            )}
+          </div>
         </section>
         <Outlet />
       </div>
