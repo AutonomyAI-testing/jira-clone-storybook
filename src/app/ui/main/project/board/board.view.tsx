@@ -19,7 +19,7 @@ export const BoardView = ({ project }: Props): JSX.Element => {
     <ProjectContextProvider project={project}>
       <div className="box-border flex h-full flex-col">
         <p className="mb-2 font-primary-light text-2xs text-font-subtlest">
-          Hint: drag a card to move it.
+          Hint: move a card to change its status.
         </p>
         <section className="flex items-center">
           <Search />
