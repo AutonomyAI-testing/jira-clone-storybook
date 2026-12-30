@@ -97,6 +97,9 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
           />
         ))}
       </div>
+      <span className="mt-2 block font-primary-light text-2xs text-font-subtlest">
+        Tip: press Shift+N
+      </span>
     </section>
   );
 };
