@@ -27,6 +27,7 @@ export const Search = (): JSX.Element => {
         name="search"
         value={search}
         placeholder="Filter issues"
+        aria-describedby="board-search-hint"
         onChange={handleChange}
         className={cx(
           "h-[40px] w-[120px] rounded border-none bg-background-input py-2 hover:bg-background-input-hovered",
@@ -38,6 +39,12 @@ export const Search = (): JSX.Element => {
       />
       <span className="absolute right-0 top-1/2 -translate-y-1/2 px-2">
         {renderIcon()}
+      </span>
+      <span
+        id="board-search-hint"
+        className="absolute left-0 top-full mt-1 w-max font-primary-light text-2xs text-font-subtlest"
+      >
+        Hint: Searches issue titles as you type.
       </span>
     </div>
   );
